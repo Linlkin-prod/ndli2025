@@ -1,16 +1,16 @@
-FROM node:latest AS front
+FROM node:alpine AS front
 WORKDIR /app
 COPY front .
 RUN npm i && npm run build
 
-FROM rust:latest AS back
+FROM rust:alpine AS back
 WORKDIR /app
 COPY back .
+RUN apk add --no-cache musl-dev
 RUN cargo build --release
 
-FROM debian:bookworm-slim
+FROM alpine:latest
 WORKDIR /app
-RUN apt-get update & apt-get install -y extra-runtime-dependencies & rm -rf /var/lib/apt/lists/*
 COPY --from=front /app/dist /app/public
 COPY --from=back /app/target/release/back /app/back
 EXPOSE 8080
