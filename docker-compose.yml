@@ -1,8 +1,6 @@
 services:
   web:
-    build:
-      context: .
-      dockerfile: dockerfile
+    image: ndl2025test:latest
     container_name: web
     restart: always
     ports:
