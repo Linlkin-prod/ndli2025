@@ -9,7 +9,5 @@ jobs:
         uses: actions/checkout@v4
       - name: Docker login
         run: docker login git.leizour.fr --username="${{ secrets.USER }}" --password="${{ secrets.PASSWORD }}"
-      - name: Image build
-        run: docker buildx build --platform linux/amd64,linux/arm64 -t git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1 .
-      - name: Image push
-        run: docker push git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1
+      - name: Image build and push
+        run: docker buildx build -t git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1 . --push
