@@ -1,0 +1,15 @@
+on: [push]
+jobs:
+  image_build:
+    runs-on: docker-cli
+    steps:
+      - name: Install nodejs
+        run: apk add --no-cache nodejs npm
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Docker login
+        run: docker login git.leizour.fr --username="${{ secrets.USER }}" --password="${{ secrets.PASSWORD }}"
+      - name: Image build
+        run: docker buildx build --platform linux/amd64,linux/arm64 -t git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1 .
+      - name: Image push
+        run: docker push git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1

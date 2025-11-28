@@ -1,6 +1,6 @@
 services:
   web:
-    image: ndl2025test:latest
+    image: git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1
     container_name: web
     restart: always
     ports:
