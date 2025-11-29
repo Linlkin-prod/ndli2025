@@ -27,6 +27,7 @@ function App() {
       </div>
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
+        En gros je teste le déploiement automatique via watchtower et forgejo
       </p>
     </>
   )
