@@ -10,4 +10,4 @@ jobs:
       - name: Docker login
         run: docker login git.leizour.fr --username="${{ secrets.USER }}" --password="${{ secrets.PASSWORD }}"
       - name: Image build and push
-        run: docker buildx build -t git.leizour.fr/redcrab/projet-nuitinfo-2025:0.1 . --push
+        run: docker buildx build -t git.leizour.fr/redcrab/projet-nuitinfo-2025:latest . --push
