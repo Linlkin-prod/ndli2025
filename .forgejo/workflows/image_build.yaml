@@ -15,4 +15,4 @@ jobs:
       - name: Image build and push
         run: docker buildx build -t git.leizour.fr/redcrab/projet-nuitinfo-2025:latest . --push
       - name: Redeploy container
-        run: curl -H "Authorization: Bearer ${{ secrets.WATCHTOWER_TOKEN }}" https://watchtower.leizour.fr/v1/update?image=git.leizour.fr/redcrab/projet-nuitinfo-2025:latest
+        run: "curl -H \"Authorization: Bearer ${{ secrets.WATCHTOWER_TOKEN }}\" https://watchtower.leizour.fr/v1/update?image=git.leizour.fr/redcrab/projet-nuitinfo-2025:latest"
