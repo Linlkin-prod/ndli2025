@@ -35,7 +35,7 @@ body {
 
 /* Conteneur principal React */
 #root {
-  width: 100%;
+  width: 150%;
   max-width: 960px;
   padding: 24px;
 }
@@ -98,7 +98,7 @@ h1 {
 }
 
 /* Petit sous-titre / histoire */
-.read-the-docs {
+.about {
   margin: 0 0 16px;
   max-width: 640px;
   color: var(--text-muted);
@@ -202,6 +202,20 @@ button:active {
 /* Disposition du bouton changer de jeu */
 .changeGame {
   margin-top: 8px;
+}
+
+.content {
+  display: flex;
+  align-items: center;   /* centre verticalement l'image avec le bloc */
+  justify-content: flex-start;
+  gap: 16px;             /* espace entre l'image et le bloc App */
+}
+
+/* Ajuste la taille du sprite */
+.content img {
+  max-width: 200px;       /* ou la taille que tu veux */
+  height: auto;
+  flex-shrink: 0;
 }
 
 /* Petites animations / effets rétro */
