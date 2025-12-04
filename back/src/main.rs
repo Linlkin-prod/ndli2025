@@ -6,11 +6,6 @@ async fn main() -> std::io::Result<()> {
     HttpServer::new(|| {
         App::new()
             .service(
-                fs::Files::new("/game", "./game")
-                    .index_file("game.html")
-            )
-            // Laisser en dernier
-            .service(
                 fs::Files::new("/", "./public")
                     .index_file("index.html")
             )
