@@ -23,7 +23,7 @@ RUN cargo build --release
 
 FROM alpine:latest
 WORKDIR /app
-COPY --from=front /app/dist /app/publi
+COPY --from=front /app/dist /app/public
 COPY --from=builder /app/target/release/back /app/back
 EXPOSE 8080
 CMD ["/app/back"]
