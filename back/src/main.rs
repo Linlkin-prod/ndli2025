@@ -3,24 +3,31 @@ use actix_files::Files;
 
 mod middleware;
 mod routes;
+mod db;
 
 use middleware::auth::Auth;
-use routes::authRoutes::{login, public, protected};
+use routes::authRoutes::{login, register, public, protected, get_users};
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
+    // Initialize database
+    let pool = db::init_db().await.expect("Failed to initialize database");
+    
     let secret = std::env::var("JWT_SECRET").unwrap_or_else(|_| "your-secret-key".to_string());
     
     HttpServer::new(move || {
         App::new()
+            .app_data(web::Data::new(pool.clone()))
             // Public routes
             .service(login)
+            .service(register)
             .service(public)
             // Protected routes with Auth middleware
             .service(
                 web::scope("/api")
                     .wrap(Auth::new(secret.clone()))
                     .service(protected)
+                    .service(get_users)
             )
             // Static files
             .service(Files::new("/", "./public").index_file("index.html"))
