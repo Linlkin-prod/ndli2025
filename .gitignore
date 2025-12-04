@@ -1,4 +1,3 @@
 back/target/
 front/dist/
 back/public/
-docker-compose.yml
