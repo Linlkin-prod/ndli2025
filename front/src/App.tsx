@@ -9,11 +9,14 @@ function App() {
   const handleUrlChange = (newUrl: string) => {
     setIframeUrl(newUrl);
     // si tu veux relancer le jeu direct quand tu cliques sur changer :
-    // setIsIframeLoaded(true);
+    setIsIframeLoaded(true);
   };
 
   const loadIFrame = () => {
     setIsIframeLoaded(true);
+  };
+
+  const fullscreen = () => {
   };
 
   return (
@@ -42,6 +45,10 @@ qui ne veulent que sa mort.
             Changer de jeu
           </button>
         )}
+
+        <button onClick={fullscreen}>
+          Mettre en plein écran
+        </button>
       </div>
 
       <div className="firsIFrame">
