@@ -6,13 +6,15 @@ mod routes;
 mod db;
 
 use middleware::auth::Auth;
-use routes::authRoutes::{login, register, public, protected, get_users};
+use routes::authRoutes::{login, register, public, protected, get_users, is_admin};
 use routes::gameRoutes::{submit_score, get_scoreboard};
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     // Initialize database
     let pool = db::init_db().await.expect("Failed to initialize database");
+    // Create an admin user if not exists
+    db::create_admin_user(&pool, "admin", "password").await.expect("Failed to create admin user");
     
     let secret = std::env::var("JWT_SECRET").unwrap_or_else(|_| "your-secret-key".to_string());
     HttpServer::new(move || {
@@ -22,6 +24,7 @@ async fn main() -> std::io::Result<()> {
             .service(login)
             .service(register)
             .service(public)
+            .service(is_admin)
             .service(submit_score)
             .service(get_scoreboard)
             // Protected routes with Auth middleware
