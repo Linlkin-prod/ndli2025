@@ -21,8 +21,9 @@ COPY back .
 RUN apk add --no-cache musl-dev
 RUN cargo build --release
 
-FROM archlinux:base AS godot
-RUN pacman -Syu --noconfirm godot fontconfig wget unzip
+FROM fedora:latest AS godot
+# mkdir dist if not exists, install godot and dependencies
+RUN dnf install -y godot fontconfig wget unzip
 # Create templates directory Godot expects
 RUN mkdir -p /root/.local/share/godot/export_templates/4.5.1.stable
 
@@ -40,6 +41,7 @@ RUN cp -r /tmp/godot-templates/templates/web_nothreads_debug.zip \
 
 WORKDIR /app
 COPY godot .
+RUN mkdir -p /app/dist
 RUN godot --headless --export-release "Web" "dist/game.html"
 
 FROM alpine:latest
