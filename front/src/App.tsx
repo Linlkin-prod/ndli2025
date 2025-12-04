@@ -1,34 +1,47 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import ReactIframe from 'react-iframe'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [iframeUrl, setIframeUrl] = useState('https://blog.openreplay.com/');
+  const [isIframeLoaded, setIsIframeLoaded] = useState(false); // Track loading state
+
+  const handleUrlChange = (newUrl: string) => {
+    setIframeUrl(newUrl);
+    setIsIframeLoaded(false); // Reset loading state on URL change
+  };
+
+  const loadIFrame = () => {
+    setIsIframeLoaded(true); // Mark as loading
+  };
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
+      <h1>LEE NUX</h1>
       <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-        En gros je teste le déploiement automatique via watchtower et forgejo
+        Lee Nux est un ordinateur portable, vieux de 15 ans. Il doit affronter toutes les épreuves posées par les géants du monde propriétaire,
+        qui ne veulent que sa mort.
       </p>
+      <div className="card">
+        {!isIframeLoaded && <button onClick={loadIFrame}>
+          Commencer à jouer
+        </button>}
+      </div>
+      <div className="firsIFrame">
+        {isIframeLoaded && 
+        <ReactIframe
+          url={iframeUrl}
+          width="1000px"
+          height="700px"
+          allow="fullscreen"
+        />}
+      </div>
+      <div className="changeGame">
+        <button onClick={() => handleUrlChange("https://react.dev")}>
+          Changer de jeu
+        </button>
+      </div>
     </>
   )
 }

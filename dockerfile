@@ -1,7 +1,7 @@
 FROM node:alpine AS front
 WORKDIR /app
 COPY front .
-RUN npm i && npm run build
+RUN npm i && npm install react-iframe && npm run build
 
 FROM rust:alpine AS chef
 RUN apk add --no-cache musl-dev
