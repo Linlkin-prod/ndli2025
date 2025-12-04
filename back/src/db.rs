@@ -40,7 +40,22 @@ pub async fn init_db() -> Result<SqlitePool, sqlx::Error> {
     )
     .execute(&pool)
     .await?;
-    
+
+    //Create scores table
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS scores (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            score INTEGER NOT NULL,
+            achieved_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+        "#
+    )
+    .execute(&pool)
+    .await?;
+
     println!("Database initialized successfully");
     Ok(pool)
 }
@@ -113,4 +128,32 @@ pub async fn delete_user(pool: &SqlitePool, id: i64) -> Result<(), sqlx::Error> 
         .execute(pool)
         .await?;
     Ok(())
+}
+
+// Submit score
+pub async fn submit_score(pool: &SqlitePool, user_id: i64, score: i32) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "INSERT INTO scores (user_id, score) VALUES (?, ?)"
+    )
+    .bind(user_id)
+    .bind(score)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+// Get scoreboard
+pub async fn get_scoreboard(pool: &SqlitePool) -> Result<Vec<(String, i32)>, sqlx::Error> {
+    let rows = sqlx::query_as::<_, (String, i32)>(
+        r#"
+        SELECT u.username, s.score
+        FROM scores s
+        JOIN users u ON s.user_id = u.id
+        ORDER BY s.score DESC
+        "#
+    )
+    .fetch_all(pool)
+    .await?;
+    
+    Ok(rows)
 }
