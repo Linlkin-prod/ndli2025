@@ -7,7 +7,7 @@ mod db;
 
 use middleware::auth::Auth;
 use routes::authRoutes::{login, register, public, protected, get_users, is_admin};
-use routes::gameRoutes::{submit_score, get_scoreboard};
+use routes::gameRoutes::{submit_score, get_scoreboard, update_scoreboard, delete_scoreboard};
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
@@ -27,6 +27,8 @@ async fn main() -> std::io::Result<()> {
             .service(is_admin)
             .service(submit_score)
             .service(get_scoreboard)
+            .service(update_scoreboard)
+            .service(delete_scoreboard)
             // Protected routes with Auth middleware
             .service(
                 web::scope("/api")
