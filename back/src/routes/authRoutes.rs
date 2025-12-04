@@ -1,4 +1,4 @@
-use actix_web::{get, post, web, HttpRequest, HttpResponse, Responder};
+use actix_web::{get, post, web, HttpRequest, HttpResponse, HttpMessage, Responder};
 use jsonwebtoken::{encode, EncodingKey, Header};
 use serde::{Deserialize, Serialize};
 use crate::middleware::auth::Claims;
@@ -23,7 +23,6 @@ pub struct LoginResponse {
 pub struct UserResponse {
     pub id: i64,
     pub username: String,
-    pub email: String,
 }
 
 // Register endpoint
@@ -36,11 +35,10 @@ pub async fn register(
         Ok(user) => HttpResponse::Created().json(UserResponse {
             id: user.id,
             username: user.username,
-            email: user.email,
         }),
         Err(e) => {
             eprintln!("Failed to create user: {}", e);
-            HttpResponse::BadRequest().body("Failed to create user. Username or email may already exist.")
+            HttpResponse::BadRequest().body("Failed to create user. Username may already exist.")
         }
     }
 }
@@ -71,7 +69,6 @@ pub async fn login(
                     user: UserResponse {
                         id: user.id,
                         username: user.username,
-                        email: user.email,
                     }
                 }),
                 Err(_) => HttpResponse::InternalServerError().body("Failed to generate token"),
@@ -96,7 +93,6 @@ pub async fn protected(
                     Ok(user) => HttpResponse::Ok().json(UserResponse {
                         id: user.id,
                         username: user.username,
-                        email: user.email,
                     }),
                     Err(_) => HttpResponse::NotFound().body("User not found")
                 }
@@ -116,7 +112,6 @@ pub async fn get_users(pool: web::Data<SqlitePool>) -> impl Responder {
             let response: Vec<UserResponse> = users.into_iter().map(|u| UserResponse {
                 id: u.id,
                 username: u.username,
-                email: u.email,
             }).collect();
             HttpResponse::Ok().json(response)
         }

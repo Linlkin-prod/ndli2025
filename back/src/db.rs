@@ -1,7 +1,7 @@
 use sqlx::{SqlitePool, sqlite::SqlitePoolOptions};
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Serialize, Deserialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone, sqlx::FromRow)]
 pub struct User {
     pub id: i64,
     pub username: String,
@@ -19,7 +19,7 @@ pub struct CreateUser {
 pub async fn init_db() -> Result<SqlitePool, sqlx::Error> {
     // Create database file if it doesn't exist
     let database_url = std::env::var("DATABASE_URL")
-        .unwrap_or_else(|_| "sqlite:./database.db".to_string());
+        .unwrap_or_else(|_| "sqlite:/app/db/database.db".to_string());
     
     // Create connection pool
     let pool = SqlitePoolOptions::new()
@@ -51,7 +51,7 @@ pub async fn create_user(pool: &SqlitePool, user: CreateUser) -> Result<User, sq
         .map_err(|_| sqlx::Error::Protocol("Failed to hash password".into()))?;
     
     let result = sqlx::query(
-        "INSERT INTO users (username, password_hash) VALUES (?, ?, ?)"
+        "INSERT INTO users (username, password_hash) VALUES (?, ?)"
     )
     .bind(&user.username)
     .bind(&password_hash)
@@ -65,22 +65,20 @@ pub async fn create_user(pool: &SqlitePool, user: CreateUser) -> Result<User, sq
 
 // Get user by ID
 pub async fn get_user_by_id(pool: &SqlitePool, id: i64) -> Result<User, sqlx::Error> {
-    sqlx::query_as!(
-        User,
-        "SELECT id, username, password_hash, created_at FROM users WHERE id = ?",
-        id
+    sqlx::query_as::<_, User>(
+        "SELECT id, username, password_hash, created_at FROM users WHERE id = ?"
     )
+    .bind(id)
     .fetch_one(pool)
     .await
 }
 
 // Get user by username
 pub async fn get_user_by_username(pool: &SqlitePool, username: &str) -> Result<User, sqlx::Error> {
-    sqlx::query_as!(
-        User,
-        "SELECT id, username, password_hash, created_at FROM users WHERE username = ?",
-        username
+    sqlx::query_as::<_, User>(
+        "SELECT id, username, password_hash, created_at FROM users WHERE username = ?"
     )
+    .bind(username)
     .fetch_one(pool)
     .await
 }
@@ -101,8 +99,7 @@ pub async fn verify_user(pool: &SqlitePool, username: &str, password: &str) -> R
 
 // Get all users
 pub async fn get_all_users(pool: &SqlitePool) -> Result<Vec<User>, sqlx::Error> {
-    sqlx::query_as!(
-        User,
+    sqlx::query_as::<_, User>(
         "SELECT id, username, password_hash, created_at FROM users"
     )
     .fetch_all(pool)
