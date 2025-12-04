@@ -1,3 +1,5 @@
 back/target/
 front/dist/
 back/public/
+front/package-lock.json
+back/Cargo.lock
