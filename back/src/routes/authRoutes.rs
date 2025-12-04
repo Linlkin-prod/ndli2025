@@ -127,3 +127,30 @@ pub async fn get_users(pool: web::Data<SqlitePool>) -> impl Responder {
 pub async fn public() -> impl Responder {
     HttpResponse::Ok().body("This is a public route")
 }
+
+// Verify if user is admin (protected)
+#[get("/api/is_admin")]
+pub async fn is_admin(
+    pool: web::Data<SqlitePool>,
+    req: HttpRequest
+) -> impl Responder {
+    if let Some(claims) = req.extensions().get::<Claims>() {
+        match claims.sub.parse::<i64>() {
+            Ok(user_id) => {
+                match db::get_user_by_id(pool.get_ref(), user_id).await {
+                    Ok(user) => {
+                        if user.is_admin {
+                            HttpResponse::Ok().body("User is an admin")
+                        } else {
+                            HttpResponse::Forbidden().body("User is not an admin")
+                        }
+                    }
+                    Err(_) => HttpResponse::NotFound().body("User not found")
+                }
+            }
+            Err(_) => HttpResponse::Unauthorized().body("Invalid token")
+        }
+    } else {
+        HttpResponse::Unauthorized().body("Unauthorized")
+    }
+}
