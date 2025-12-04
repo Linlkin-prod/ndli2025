@@ -26,10 +26,10 @@ RUN apk add --no-cache sqlite-libs libgcc
 WORKDIR /app
 COPY --from=front /app/dist /app/public
 COPY --from=builder /app/target/release/back /app/back
-RUN mkdir -p /app/db
+RUN mkdir -p /app/db && chmod -R 777 /app/db
 ENV DATABASE_URL=sqlite:/app/db/database.db
 RUN touch /app/db/database.db
-RUN chmod 666 /app/db/database.db
+RUN chmod 777 /app/db/database.db
 EXPOSE 8080
 CMD ["/app/back"]
 
