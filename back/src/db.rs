@@ -132,34 +132,6 @@ pub async fn delete_user(pool: &SqlitePool, id: i64) -> Result<(), sqlx::Error> 
     Ok(())
 }
 
-// Submit score
-pub async fn submit_score(pool: &SqlitePool, user_id: i64, score: i32) -> Result<(), sqlx::Error> {
-    sqlx::query(
-        "INSERT INTO scores (user_id, score) VALUES (?, ?)"
-    )
-    .bind(user_id)
-    .bind(score)
-    .execute(pool)
-    .await?;
-    Ok(())
-}
-
-// Get scoreboard
-pub async fn get_scoreboard(pool: &SqlitePool) -> Result<Vec<(String, i32)>, sqlx::Error> {
-    let rows = sqlx::query_as::<_, (String, i32)>(
-        r#"
-        SELECT u.username, s.score
-        FROM scores s
-        JOIN users u ON s.user_id = u.id
-        ORDER BY s.score DESC
-        "#
-    )
-    .fetch_all(pool)
-    .await?;
-    
-    Ok(rows)
-}
-
 pub async fn create_admin_user(pool: &SqlitePool, username: &str, password: &str) -> Result<User, sqlx::Error> {
     let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)
         .map_err(|_| sqlx::Error::Protocol("Failed to hash password".into()))?;
@@ -188,3 +160,53 @@ pub async fn create_admin_user(pool: &SqlitePool, username: &str, password: &str
     
     get_user_by_id(pool, user_id).await
 }
+
+// Submit score
+pub async fn submit_score(pool: &SqlitePool, user_id: i64, score: i32) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "INSERT INTO scores (user_id, score) VALUES (?, ?)"
+    )
+    .bind(user_id)
+    .bind(score)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+// Get scoreboard
+pub async fn get_scoreboard(pool: &SqlitePool) -> Result<Vec<(String, i32)>, sqlx::Error> {
+    let rows = sqlx::query_as::<_, (String, i32)>(
+        r#"
+        SELECT u.username, s.score
+        FROM scores s
+        JOIN users u ON s.user_id = u.id
+        ORDER BY s.score DESC
+        "#
+    )
+    .fetch_all(pool)
+    .await?;
+    
+    Ok(rows)
+}
+
+// Update scoreboard
+pub async fn update_scoreboard(pool: &SqlitePool, id_score: i64, score: i32) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "UPDATE scores SET score = ? WHERE id = ?"
+    )
+    .bind(score)
+    .bind(id_score)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
+// Delete score
+pub async fn delete_score(pool: &SqlitePool, id_score: i64) -> Result<(), sqlx::Error> {
+    sqlx::query("DELETE FROM scores WHERE id = ?")
+        .bind(id_score)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
