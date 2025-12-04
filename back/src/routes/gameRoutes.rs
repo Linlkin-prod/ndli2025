@@ -1,5 +1,5 @@
 use actix_web::{get, post, web, HttpRequest, HttpResponse, HttpMessage, Responder};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use crate::middleware::auth::Claims;
 use crate::db;
 use sqlx::SqlitePool;

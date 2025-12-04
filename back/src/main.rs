@@ -13,6 +13,8 @@ use routes::gameRoutes::{submit_score, get_scoreboard};
 async fn main() -> std::io::Result<()> {
     // Initialize database
     let pool = db::init_db().await.expect("Failed to initialize database");
+    // Create an admin user if not exists
+    db::create_admin_user(&pool, "admin", "password").await.expect("Failed to create admin user");
     
     let secret = std::env::var("JWT_SECRET").unwrap_or_else(|_| "your-secret-key".to_string());
     HttpServer::new(move || {
