@@ -3,6 +3,11 @@ import './App.css'
 import leenux from './assets/leenux.png'
 
 function App() {
+
+  const games = [
+    "SpaceInvador", "Dessin", "Trou", "Snake"
+  ];
+
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const fullscreen = () => {
@@ -11,8 +16,8 @@ function App() {
     }
   };
 
-  const reloadCurrentGame = () => {
-    window.location.reload();
+  const redirectToDialog = () => {
+    window.location.href = './dialog';
   };
 
   useEffect(() => {
@@ -23,9 +28,15 @@ function App() {
     document.addEventListener('fullscreenchange', onFullscreenChange);
     return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
   }, []);
+  
+  var gameChoice = localStorage.getItem("gameChoice");
+  if (gameChoice == null){
+    gameChoice = "1"
+  }
+  var iFrameUrl = "http://localhost:8000/"+games[parseInt(gameChoice)]+".html";
 
   return (
-    <div className="content">front/src/App.tsx
+    <div className="content">
       <img src={leenux} alt="Lee Nux"></img>
 
       <div className="App">
@@ -37,7 +48,7 @@ function App() {
             Mettre en plein écran
           </button>
 
-          <button onClick={reloadCurrentGame}>
+          <button onClick={redirectToDialog}>
             Passer au niveau suivant
           </button>
         </div>
@@ -45,7 +56,7 @@ function App() {
 
           <iframe
             ref={iframeRef}
-            src="http://localhost:8000/Dessin.html"
+            src={iFrameUrl}
             className="game-iframe"
             allow="fullscreen"
             title="Game iframe"
