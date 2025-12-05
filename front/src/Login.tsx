@@ -8,9 +8,7 @@ import { useNavigate } from "react-router";
  * Drop this file at: /src/Login.tsx
  */
 
-const API_BASE = typeof window !== "undefined" && (window as any).REACT_APP_API_URL 
-    ? (window as any).REACT_APP_API_URL 
-    : "http://localhost:8080";
+const API_BASE = "";
 
 const authenticate = async (username: string, password: string): Promise<boolean> => {
     try {
