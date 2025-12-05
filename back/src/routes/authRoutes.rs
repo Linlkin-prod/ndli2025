@@ -1,4 +1,4 @@
-use actix_web::{get, post, web, HttpRequest, HttpResponse, HttpMessage, Responder};
+use actix_web::{get, post, put, web, HttpRequest, HttpResponse, HttpMessage, Responder};
 use jsonwebtoken::{encode, EncodingKey, Header};
 use serde::{Deserialize, Serialize};
 use crate::middleware::auth::Claims;
@@ -126,6 +126,30 @@ pub async fn get_users(pool: web::Data<SqlitePool>) -> impl Responder {
 #[get("/api/public")]
 pub async fn public() -> impl Responder {
     HttpResponse::Ok().body("This is a public route")
+}
+
+#[put("/update_progress")]
+pub async fn update_progress(
+    pool: web::Data<SqlitePool>,
+    req: HttpRequest,
+    progress_data: web::Json<i32>
+) -> impl Responder {
+    if let Some(claims) = req.extensions().get::<Claims>() {
+        match claims.sub.parse::<i64>() {
+            Ok(user_id) => {
+                match db::update_user_progress(pool.get_ref(), user_id, *progress_data).await {
+                    Ok(_) => HttpResponse::Ok().body("Progress updated successfully"),
+                    Err(e) => {
+                        eprintln!("Failed to update progress: {}", e);
+                        HttpResponse::InternalServerError().body("Failed to update progress")
+                    }
+                }
+            }
+            Err(_) => HttpResponse::Unauthorized().body("Invalid token")
+        }
+    } else {
+        HttpResponse::Unauthorized().body("Unauthorized")
+    }
 }
 
 // Verify if user is admin (protected)

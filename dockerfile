@@ -1,7 +1,7 @@
 FROM node:alpine AS front
 WORKDIR /app
 COPY front .
-RUN npm i && npm install react-iframe && npm run build
+RUN npm i && npm run build
 
 FROM rust:alpine AS chef
 RUN apk add --no-cache musl-dev
@@ -40,7 +40,7 @@ RUN cp -r /tmp/godot-templates/templates/web_nothreads_debug.zip \
 
 WORKDIR /app
 COPY godot .
-RUN godot --headless --export-release "Web" "dist/game.html"
+RUN mkdir -p dist && godot --headless --export-release "Web" "dist/game.html"
 
 FROM alpine:latest
 RUN apk add --no-cache sqlite-libs libgcc
