@@ -1,11 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useCallback } from "react";
+import { useNavigate } from "react-router";
 
 type UserProgress = {
     id: string;
     name: string;
-    level: number;
-    progressPercent: number; // 0-100
-    lastSeen: string; // ISO date
+    progress: number; // 0-100
 };
 
 type LeaderboardEntry = {
@@ -18,12 +17,6 @@ const API_BASE = typeof window !== "undefined" && (window as any).REACT_APP_API_
     ? (window as any).REACT_APP_API_URL 
     : "http://localhost:8080";
 
-const sampleUsers: UserProgress[] = [
-    { id: "u1", name: "Alice", level: 4, progressPercent: 62, lastSeen: new Date().toISOString() },
-    { id: "u2", name: "Bob", level: 2, progressPercent: 14, lastSeen: new Date(Date.now() - 1000 * 60 * 60).toISOString() },
-    { id: "u3", name: "Charlie", level: 7, progressPercent: 97, lastSeen: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString() },
-];
-
 const defaultLeaderboard: LeaderboardEntry[] = [
     { username: "Alice", score: 1250 },
     { username: "Charlie", score: 980 },
@@ -31,10 +24,61 @@ const defaultLeaderboard: LeaderboardEntry[] = [
 ];
 
 export default function Monitoring(): JSX.Element {
+    const navigate = useNavigate();
     const [tab, setTab] = useState<"progress" | "leaderboard">("progress");
-    const [users] = useState<UserProgress[]>(sampleUsers);
+    const [users, setUsers] = useState<UserProgress[]>([]);
     const [query, setQuery] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
+
+    useEffect(() => {
+        const token = localStorage.getItem("jwt");
+        if (!token) {
+            navigate("/login");
+        }
+    }, [navigate]);
+
+    // Memoize fetchUsers to prevent infinite loop
+    const fetchUsers = useCallback(async () => {
+        setLoading(true);
+        const token = localStorage.getItem("jwt");
+        if (!token) {
+            console.error("No JWT token found");
+            navigate("/login");
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/api/users`, {
+                method: "GET",
+                headers: { 
+                    "Authorization": `Bearer ${token}`
+                },
+                credentials: "include",
+            });
+            if (response.ok) {
+                const data = await response.json();
+                const transformed: UserProgress[] = Array.isArray(data)
+                    ? data.map((user: Record<string, unknown>) => ({
+                        id: String(user.id || ""),
+                        name: String(user.username || "Unknown"),
+                        progress: Number(user.progress),
+                    }))
+                    : [];
+                setUsers(transformed);
+            } else {
+                console.error("Failed to fetch users");
+            }
+        } catch (error) {
+            console.error("Fetch users error:", error);
+        } finally {
+            setLoading(false);
+        }
+    }, [navigate]);
+
+    // Fetch users from API on mount only
+    useEffect(() => {
+        fetchUsers();
+    }, []);
 
     const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(() => {
         try {
@@ -104,6 +148,10 @@ export default function Monitoring(): JSX.Element {
         }
     }, [tab, leaderboard]);
 
+    function updateDraft(id: string, field: "username" | "score", value: string) {
+        setDrafts(prev => ({ ...prev, [id]: { ...(prev[id] || { username: "", score: "0" }), [field]: value } }));
+    }
+
     function startEdit(id: string) {
         setEditingId(id);
     }
@@ -118,10 +166,20 @@ export default function Monitoring(): JSX.Element {
         const score = Number(d.score);
         if (Number.isNaN(score)) return;
 
+        const token = localStorage.getItem("jwt");
+        if (!token) {
+            console.error("No JWT token found");
+            navigate("/login");
+            return;
+        }
+
         try {
             const response = await fetch(`${API_BASE}/api/submitScore`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { 
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
                 credentials: "include",
                 body: JSON.stringify({ username: d.username.trim(), score }),
             });
@@ -136,23 +194,70 @@ export default function Monitoring(): JSX.Element {
         }
     }
 
-    function updateDraft(id: string, field: "username" | "score", value: string) {
-        setDrafts(prev => ({ ...prev, [id]: { ...(prev[id] || { username: "", score: "0" }), [field]: value } }));
-    }
-
-    function addEntry() {
+    async function addEntry() {
         const id = `l_${Date.now()}`;
-        setDrafts(prev => ({ ...prev, [id]: { username: "New player", score: "0" } }));
+        const newEntry = { username: "New player", score: "0" };
+        setDrafts(prev => ({ ...prev, [id]: newEntry }));
         setEditingId(id);
+        
+        const token = localStorage.getItem("jwt");
+        if (!token) {
+            console.error("No JWT token found");
+            navigate("/login");
+            return;
+        }
+
+        // Auto-submit the new entry
+        try {
+            const response = await fetch(`${API_BASE}/api/submitScore`, {
+                method: "POST",
+                headers: { 
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                credentials: "include",
+                body: JSON.stringify({ username: newEntry.username, score: parseInt(newEntry.score) }),
+            });
+            if (response.ok) {
+                fetchScoreboard();
+            } else {
+                console.error("Failed to add entry");
+            }
+        } catch (error) {
+            console.error("Add entry error:", error);
+        }
     }
 
-    function removeEntry(id: string) {
-        setDrafts(prev => {
-            const copy = { ...prev };
-            delete copy[id];
-            return copy;
-        });
-        if (editingId === id) setEditingId(null);
+    async function removeEntry(id: string) {
+        const token = localStorage.getItem("jwt");
+        if (!token) {
+            console.error("No JWT token found");
+            navigate("/login");
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/api/scoreboard`, {
+                method: "DELETE",
+                headers: { 
+                    "Authorization": `Bearer ${token}`
+                },
+                credentials: "include",
+            });
+            if (response.ok) {
+                setDrafts(prev => {
+                    const copy = { ...prev };
+                    delete copy[id];
+                    return copy;
+                });
+                if (editingId === id) setEditingId(null);
+                fetchScoreboard();
+            } else {
+                console.error("Failed to delete score");
+            }
+        } catch (error) {
+            console.error("Delete score error:", error);
+        }
     }
 
     // Retro Gaming Styles
@@ -180,6 +285,11 @@ export default function Monitoring(): JSX.Element {
         boxShadow: active ? "inset 0 0 10px rgba(255, 0, 110, 0.5)" : "0 0 10px rgba(0, 255, 0, 0.3)",
         transform: active ? "scale(1.05)" : "scale(1)",
         transition: "all 0.1s",
+        height: 48,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        whiteSpace: "nowrap",
     });
 
     const retroCardStyle: React.CSSProperties = {
@@ -280,17 +390,15 @@ export default function Monitoring(): JSX.Element {
                     <div style={{ display: "grid", gap: 12 }}>
                         {filteredUsers.map(u => (
                             <div key={u.id} style={{ display: "flex", gap: 16, alignItems: "center", background: "#1a1a2e", border: "2px solid #00ffff", padding: 12 }}>
-                                <div style={{ width: 60, textAlign: "center", fontWeight: "bold", color: "#ff006e", fontSize: 20 }}>L{u.level}</div>
                                 <div style={{ flex: 1 }}>
                                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
                                         <div style={{ fontWeight: "bold", color: "#00ff00" }}>{u.name.toUpperCase()}</div>
-                                        <div style={{ color: "#00ffff", fontSize: 10 }}>{new Date(u.lastSeen).toLocaleString()}</div>
                                     </div>
                                     <div style={progressBarStyle}>
-                                        <div style={{ width: `${u.progressPercent}%`, height: "100%", background: "linear-gradient(90deg, #ff006e, #ffbe0b)", boxShadow: "0 0 10px rgba(255, 0, 110, 0.8)" }} />
+                                        <div style={{ width: `${u.progress}%`, height: "100%", background: "linear-gradient(90deg, #ff006e, #ffbe0b)", boxShadow: "0 0 10px rgba(255, 0, 110, 0.8)" }} />
                                     </div>
                                 </div>
-                                <div style={{ width: 70, textAlign: "right", color: "#ffbe0b", fontWeight: "bold", fontSize: 14 }}>{u.progressPercent}%</div>
+                                <div style={{ width: 70, textAlign: "right", color: "#ffbe0b", fontWeight: "bold", fontSize: 14 }}>{u.progress}%</div>
                             </div>
                         ))}
                         {filteredUsers.length === 0 && <div style={{ color: "#ff006e", fontSize: 12, textAlign: "center" }}>░░░ NO PLAYERS ░░░</div>}
@@ -383,6 +491,14 @@ export default function Monitoring(): JSX.Element {
                                                         >
                                                             BACK
                                                         </button>
+                                                        <button
+                                                            onMouseEnter={e => Object.assign(e.currentTarget.style, retroButtonHoverStyle)}
+                                                            onMouseLeave={e => Object.assign(e.currentTarget.style, retroButtonStyle)}
+                                                            onClick={() => removeEntry(id)}
+                                                            style={{ ...retroButtonStyle, background: "#ff1744" }}
+                                                        >
+                                                            DEL
+                                                        </button>
                                                     </div>
                                                 ) : (
                                                     <div style={{ display: "flex", gap: 8 }}>
@@ -393,6 +509,14 @@ export default function Monitoring(): JSX.Element {
                                                             style={retroButtonStyle}
                                                         >
                                                             EDIT
+                                                        </button>
+                                                        <button
+                                                            onMouseEnter={e => Object.assign(e.currentTarget.style, retroButtonHoverStyle)}
+                                                            onMouseLeave={e => Object.assign(e.currentTarget.style, retroButtonStyle)}
+                                                            onClick={() => removeEntry(id)}
+                                                            style={{ ...retroButtonStyle, background: "#ff1744" }}
+                                                        >
+                                                            DEL
                                                         </button>
                                                     </div>
                                                 )}
