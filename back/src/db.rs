@@ -200,11 +200,12 @@ pub async fn get_scoreboard(pool: &SqlitePool) -> Result<Vec<(i64, String, i32)>
 }
 
 // Update scoreboard
-pub async fn update_scoreboard(pool: &SqlitePool, id_score: i64, score: i32) -> Result<(), sqlx::Error> {
+pub async fn update_scoreboard(pool: &SqlitePool, id_score: i64, score: i32, username: String) -> Result<(), sqlx::Error> {
     sqlx::query(
-        "UPDATE scores SET score = ? WHERE id = ?"
+        "UPDATE scores SET score = ? , username = ? WHERE id = ?"
     )
     .bind(score)
+    .bind(username)
     .bind(id_score)
     .execute(pool)
     .await?;
