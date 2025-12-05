@@ -75,6 +75,13 @@ const Dialog = () => {
         if (gameChoice == null) {
             localStorage.setItem("gameChoice", "2");
         } else {
+            console.log("Hier 1");
+            if (parseInt(gameChoice) >= 4 && false) {
+
+            } else {
+                console.log("Hier 2");
+                window.location.href = "./end";
+            }
             localStorage.setItem("gameChoice", (parseInt(gameChoice) + 1).toString());
         }
         window.location.href = "/game";

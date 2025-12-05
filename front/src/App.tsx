@@ -7,6 +7,10 @@ function App() {
       window.location.href = "./game";
   };
 
+  const goToLogin = () => {
+    window.location.href = "./login";
+  }
+
   localStorage.setItem("gameChoice", "1");
 
   return (
@@ -23,6 +27,12 @@ function App() {
         <div className="card">
           <button onClick={startGame}>
             Commencer à jouer
+          </button>
+        </div>
+
+        <div className="login">
+          <button onClick={goToLogin}>
+            Se connecter
           </button>
         </div>
 
