@@ -1,5 +1,14 @@
+# services:
+#   web:
+#     image: git.leizour.fr/redcrab/projet-nuitinfo-2025:latest
+#     container_name: web
+#     restart: always
+#     ports:
+#       - 8080:8080
+
 services:
   web:
+    user: "1000:1000"
     build:
       context: .
       network: host
@@ -7,4 +16,3 @@ services:
     restart: always
     ports:
       - 8080:8080
-

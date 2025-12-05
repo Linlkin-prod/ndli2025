@@ -1,0 +1,40 @@
+{
+  "dialog": [
+    {
+      "personnage": "Lee Nux",
+      "texte": "Bon, j’ai quatre choix devant moi… GIMP, Krita, Adobe et Photoshop. Je sens que chacun va essayer de se vendre pour que je l'installe ..."
+    },
+    {
+      "personnage": "GIMP",
+      "texte": "Salut Lee ! Avec moi, tes fichiers restent à toi. Pas de cloud obligatoire, pas de collecte, pas de filtre payant. C'est écologique : je fonctionne tous les PC, donc ça fait moins de déchets et j'ai besoin de peu d’énergie pour fonctionner. C'est aussi gratuit : pas besoin d’abonnement, et c'est open source !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Wouaaooow… ça a l’air sérieux. Et si je veux automatiser mon workflow ?"
+    },
+    {
+      "personnage": "Krita",
+      "texte": "Avec moi, tu peux créer des brushes (pinceaux personnalisés), des plugins et des scripts pour automatiser certaines actions… tout est libre et modifiable. En plus, tu peux l'utiliser avec une tablette graphique pour une expérience encore plus réaliste ! Je suis un logiciel sûr et sécurisé : pas de backdoors, pas de collecte de données pour entraîner des IA. Et d'ailleurs, j'ai été utilisé pour des films !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Et Adobe et Photoshop ?"
+    },
+    {
+      "personnage": "Photoshop",
+      "texte": "Salut ! Nous (Adobe et Photoshop) on t’offre des filtres avancés (boosté à l'IA), un cloud et des outils très puissants pour t'aider à obtenir les meilleurs images… mais bon chaque fichier que tu donnes peut être utilisé pour entraîner nos IA. Et chaque filtre est payant, mais c'est un détail..."
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Je comprends… ça donne l’illusion de liberté, mais en réalité je perds le contrôle de mes fichiers et je paie pour chaque nouveauté…"
+    },
+    {
+      "personnage": "GIMP",
+      "texte": "Avec les logiciels libres, tu gardes le contrôle, tu économises de l’argent et tu sécurises tes créations."
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Je comprends mieux les différences maintenant. Même si certains logiciels semblent séduisants, les logiciels libres offrent plus de liberté, de sécurité et de durabilité."
+    }
+  ]
+}
