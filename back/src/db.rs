@@ -9,6 +9,7 @@ pub struct User {
     pub password_hash: String,
     pub is_admin: bool,
     pub created_at: String,
+    pub progress: i32,
 }
 
 #[derive(Debug, Deserialize)]
@@ -36,7 +37,8 @@ pub async fn init_db() -> Result<SqlitePool, sqlx::Error> {
             username TEXT NOT NULL UNIQUE,
             password_hash TEXT NOT NULL,
             is_admin BOOLEAN DEFAULT FALSE,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            progress INTEGER DEFAULT 0
         )
         "#
     )
@@ -68,7 +70,7 @@ pub async fn create_user(pool: &SqlitePool, user: CreateUser) -> Result<User, sq
         .map_err(|_| sqlx::Error::Protocol("Failed to hash password".into()))?;
     
     let result = sqlx::query(
-        "INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, 0)"
+        "INSERT INTO users (username, password_hash, is_admin, progress) VALUES (?, ?, 0, 0)"
     )
     .bind(&user.username)
     .bind(&password_hash)
@@ -83,7 +85,7 @@ pub async fn create_user(pool: &SqlitePool, user: CreateUser) -> Result<User, sq
 // Get user by ID
 pub async fn get_user_by_id(pool: &SqlitePool, id: i64) -> Result<User, sqlx::Error> {
     sqlx::query_as::<_, User>(
-        "SELECT id, username, password_hash, is_admin, created_at FROM users WHERE id = ?"
+        "SELECT id, username, password_hash, is_admin, created_at, progress FROM users WHERE id = ?"
     )
     .bind(id)
     .fetch_one(pool)
@@ -93,7 +95,7 @@ pub async fn get_user_by_id(pool: &SqlitePool, id: i64) -> Result<User, sqlx::Er
 // Get user by username
 pub async fn get_user_by_username(pool: &SqlitePool, username: &str) -> Result<User, sqlx::Error> {
     sqlx::query_as::<_, User>(
-        "SELECT id, username, password_hash, is_admin, created_at FROM users WHERE username = ?"
+        "SELECT id, username, password_hash, is_admin, created_at, progress FROM users WHERE username = ?"
     )
     .bind(username)
     .fetch_one(pool)
@@ -117,7 +119,7 @@ pub async fn verify_user(pool: &SqlitePool, username: &str, password: &str) -> R
 // Get all users
 pub async fn get_all_users(pool: &SqlitePool) -> Result<Vec<User>, sqlx::Error> {
     sqlx::query_as::<_, User>(
-        "SELECT id, username, password_hash, is_admin, created_at FROM users"
+        "SELECT id, username, password_hash, is_admin, created_at, progress FROM users"
     )
     .fetch_all(pool)
     .await
@@ -132,13 +134,24 @@ pub async fn delete_user(pool: &SqlitePool, id: i64) -> Result<(), sqlx::Error> 
     Ok(())
 }
 
+pub async fn update_user_progress(pool: &SqlitePool, id: i64, progress: i32) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "UPDATE users SET progress = ? WHERE id = ?"
+    )
+    .bind(progress)
+    .bind(id)
+    .execute(pool)
+    .await?;
+    Ok(())
+}
+
 pub async fn create_admin_user(pool: &SqlitePool, username: &str, password: &str) -> Result<User, sqlx::Error> {
     let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)
         .map_err(|_| sqlx::Error::Protocol("Failed to hash password".into()))?;
 
     // Check if admin user already exists
     let existing_user = sqlx::query_as::<_, User>(
-        "SELECT id, username, password_hash, is_admin, created_at FROM users WHERE username = ? AND is_admin = 1"
+        "SELECT id, username, password_hash, is_admin, created_at, progress FROM users WHERE username = ? AND is_admin = 1"
     )
     .bind(username)
     .fetch_optional(pool)
@@ -149,7 +162,7 @@ pub async fn create_admin_user(pool: &SqlitePool, username: &str, password: &str
     }
     
     let result = sqlx::query(
-        "INSERT INTO users (username, password_hash, is_admin) VALUES (?, ?, 1)"
+        "INSERT INTO users (username, password_hash, is_admin, progress) VALUES (?, ?, 1, 0)"
     )
     .bind(username)
     .bind(&password_hash)
@@ -174,10 +187,10 @@ pub async fn submit_score(pool: &SqlitePool, user_id: i64, score: i32) -> Result
 }
 
 // Get scoreboard
-pub async fn get_scoreboard(pool: &SqlitePool) -> Result<Vec<(String, i32)>, sqlx::Error> {
-    let rows = sqlx::query_as::<_, (String, i32)>(
+pub async fn get_scoreboard(pool: &SqlitePool) -> Result<Vec<(i64, String, i32)>, sqlx::Error> {
+    let rows = sqlx::query_as::<_, (i64, String, i32)>(
         r#"
-        SELECT u.username, s.score
+        SELECT s.id, u.username, s.score
         FROM scores s
         JOIN users u ON s.user_id = u.id
         ORDER BY s.score DESC
