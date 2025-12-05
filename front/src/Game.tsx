@@ -33,7 +33,7 @@ function App() {
   if (gameChoice == null){
     gameChoice = "1"
   }
-  var iFrameUrl = "http://localhost:8000/"+games[parseInt(gameChoice)]+".html";
+  var iFrameUrl = "/games/"+games[parseInt(gameChoice)]+"/";
 
   return (
     <div className="content">
