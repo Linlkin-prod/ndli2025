@@ -472,7 +472,7 @@ export default function Monitoring(): JSX.Element {
                                                         style={{ ...retroInputStyle, width: "100%", minWidth: 100 }}
                                                     />
                                                 ) : (
-                                                    <div style={{ fontWeight: "bold", color: "#ff006e" }}>{(entry.username || "").toUpperCase()} {JSON.stringify(entry)}</div>
+                                                    <div style={{ fontWeight: "bold", color: "#ff006e" }}>{(entry.username || "").toUpperCase()}</div>
                                                 )}
                                             </td>
                                             <td style={{ padding: "10px 8px", width: 120 }}>
