@@ -11,8 +11,8 @@ function App() {
     }
   };
 
-  const reloadCurrentGame = () => {
-    window.location.reload();
+  const redirectToDialog = () => {
+    window.location.href = './dialog';
   };
 
   useEffect(() => {
@@ -25,7 +25,7 @@ function App() {
   }, []);
 
   return (
-    <div className="content">front/src/App.tsx
+    <div className="content">
       <img src={leenux} alt="Lee Nux"></img>
 
       <div className="App">
@@ -37,7 +37,7 @@ function App() {
             Mettre en plein écran
           </button>
 
-          <button onClick={reloadCurrentGame}>
+          <button onClick={redirectToDialog}>
             Passer au niveau suivant
           </button>
         </div>
