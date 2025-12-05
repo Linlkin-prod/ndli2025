@@ -23,6 +23,7 @@ pub struct LoginResponse {
 pub struct UserResponse {
     pub id: i64,
     pub username: String,
+    pub progress: i32,
 }
 
 // Register endpoint
@@ -35,6 +36,7 @@ pub async fn register(
         Ok(user) => HttpResponse::Created().json(UserResponse {
             id: user.id,
             username: user.username,
+            progress: user.progress,
         }),
         Err(e) => {
             eprintln!("Failed to create user: {}", e);
@@ -69,6 +71,7 @@ pub async fn login(
                     user: UserResponse {
                         id: user.id,
                         username: user.username,
+                        progress: user.progress,
                     }
                 }),
                 Err(_) => HttpResponse::InternalServerError().body("Failed to generate token"),
@@ -93,6 +96,7 @@ pub async fn protected(
                     Ok(user) => HttpResponse::Ok().json(UserResponse {
                         id: user.id,
                         username: user.username,
+                        progress: user.progress,
                     }),
                     Err(_) => HttpResponse::NotFound().body("User not found")
                 }
@@ -112,6 +116,7 @@ pub async fn get_users(pool: web::Data<SqlitePool>) -> impl Responder {
             let response: Vec<UserResponse> = users.into_iter().map(|u| UserResponse {
                 id: u.id,
                 username: u.username,
+                progress: u.progress,
             }).collect();
             HttpResponse::Ok().json(response)
         }
@@ -128,7 +133,7 @@ pub async fn public() -> impl Responder {
     HttpResponse::Ok().body("This is a public route")
 }
 
-#[put("/update_progress")]
+#[put("/api/update_progress")]
 pub async fn update_progress(
     pool: web::Data<SqlitePool>,
     req: HttpRequest,
