@@ -146,14 +146,14 @@ export default function Monitoring(): JSX.Element {
         setEditingId(id);
     }
 
-    function removeEntry(id: string) {
-        setDrafts(prev => {
-            const copy = { ...prev };
-            delete copy[id];
-            return copy;
-        });
-        if (editingId === id) setEditingId(null);
-    }
+    // function removeEntry(id: string) {
+    //     setDrafts(prev => {
+    //         const copy = { ...prev };
+    //         delete copy[id];
+    //         return copy;
+    //     });
+    //     if (editingId === id) setEditingId(null);
+    // }
 
     // Retro Gaming Styles
     const retroContainerStyle: React.CSSProperties = {
