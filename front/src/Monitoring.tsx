@@ -8,6 +8,7 @@ type UserProgress = {
 };
 
 type LeaderboardEntry = {
+    id: number;
     username: string;
     score: number;
 };
@@ -17,11 +18,7 @@ const API_BASE = typeof window !== "undefined" && (window as any).REACT_APP_API_
     ? (window as any).REACT_APP_API_URL 
     : "http://localhost:8080";
 
-const defaultLeaderboard: LeaderboardEntry[] = [
-    { username: "Alice", score: 1250 },
-    { username: "Charlie", score: 980 },
-    { username: "Bob", score: 700 },
-];
+const defaultLeaderboard: LeaderboardEntry[] = [];
 
 export default function Monitoring(): JSX.Element {
     const navigate = useNavigate();
@@ -105,9 +102,10 @@ export default function Monitoring(): JSX.Element {
             if (response.ok) {
                 const data = await response.json();
                 const transformed: LeaderboardEntry[] = Array.isArray(data)
-                    ? data.map((entry: Record<string, unknown>) => ({
-                        username: String(entry.username || ""),
-                        score: Number(entry.score || 0),
+                    ? data.map((entry) => ({
+                        id: entry[0],
+                        username: entry[1],
+                        score: Number(entry[2]),
                     }))
                     : [];
                 setLeaderboard(transformed);
@@ -173,9 +171,17 @@ export default function Monitoring(): JSX.Element {
             return;
         }
 
+        const entryIndex = parseInt(id.split("_")[1]);
+        const scoreId = leaderboard[entryIndex]?.id;
+
+        if (!scoreId) {
+            console.error("Score ID not found");
+            return;
+        }
+
         try {
-            const response = await fetch(`${API_BASE}/api/submitScore`, {
-                method: "POST",
+            const response = await fetch(`${API_BASE}/api/scoreboard/${scoreId}`, {
+                method: "PUT",
                 headers: { 
                     "Content-Type": "application/json",
                     "Authorization": `Bearer ${token}`
@@ -187,10 +193,10 @@ export default function Monitoring(): JSX.Element {
                 setEditingId(null);
                 fetchScoreboard();
             } else {
-                console.error("Failed to submit score");
+                console.error("Failed to update score");
             }
         } catch (error) {
-            console.error("Submit score error:", error);
+            console.error("Update score error:", error);
         }
     }
 
@@ -199,7 +205,7 @@ export default function Monitoring(): JSX.Element {
         const newEntry = { username: "New player", score: "0" };
         setDrafts(prev => ({ ...prev, [id]: newEntry }));
         setEditingId(id);
-        
+
         const token = localStorage.getItem("jwt");
         if (!token) {
             console.error("No JWT token found");
@@ -236,8 +242,16 @@ export default function Monitoring(): JSX.Element {
             return;
         }
 
+        const entryIndex = parseInt(id.split("_")[1]);
+        const scoreId = leaderboard[entryIndex]?.id;
+
+        if (!scoreId) {
+            console.error("Score ID not found");
+            return;
+        }
+
         try {
-            const response = await fetch(`${API_BASE}/api/scoreboard`, {
+            const response = await fetch(`${API_BASE}/api/scoreboard/${scoreId}`, {
                 method: "DELETE",
                 headers: { 
                     "Authorization": `Bearer ${token}`
@@ -458,7 +472,7 @@ export default function Monitoring(): JSX.Element {
                                                         style={{ ...retroInputStyle, width: "100%", minWidth: 100 }}
                                                     />
                                                 ) : (
-                                                    <div style={{ fontWeight: "bold", color: "#ff006e" }}>{(entry.username || "").toUpperCase()}</div>
+                                                    <div style={{ fontWeight: "bold", color: "#ff006e" }}>{(entry.username || "").toUpperCase()} {JSON.stringify(entry)}</div>
                                                 )}
                                             </td>
                                             <td style={{ padding: "10px 8px", width: 120 }}>
