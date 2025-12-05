@@ -1,0 +1,28 @@
+{
+  "dialog": [
+    {
+      "personnage": "Lee Nux",
+      "texte": "Maintenant, je vais montrer la différence entre un système libre et un système fermé. Apple verrouille tout : logiciels, mises à jour et impose ses règles aux utilisateurs. Chaque pomme mangée est une victoire pour la liberté et la souveraineté numérique !"
+    },
+    {
+      "personnage": "Apple",
+      "texte": "Hé ! Moi je propose un écosystème complet, ergonomique et agréable à utiliser ! Certes, l'utilisateur ne contrôle rien, c'est moi qui le contrôle."
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Avec Linux :\n- je peux installer et modifier ce que je veux dans le système.\n- je ne dépends pas d'un fournisseur unique.\n- tout est ouvert et vérifiable."
+    },
+    {
+      "personnage": "Apple",
+      "texte": "Tu ne peux pas me dépasser ! J'offre beaucoup plus de sécurité, puisque je contrôle tout. Les utilisateurs ne peuvent pas installer n'importe quoi, je vérifie tout !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Mais en faisant ça, tu limites la liberté, verrouilles le matériel et décides de la durée de vie de tes appareils. Avec Linux, même un vieux PC de 2010 peut tourner parfaitement, alors que sur un appareil Apple, il deviendrait vite obsolète."
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Chaque pomme Apple mangée montre que les logiciels libres offrent liberté, contrôle et durabilité. Avec Linux, tu décides de ton système et tu prolonges la vie de tes machines."
+    }
+  ]
+}

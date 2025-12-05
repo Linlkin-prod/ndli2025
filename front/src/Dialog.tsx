@@ -13,11 +13,13 @@ import gimp from './assets/gimp.png'
 import photoshop from './assets/photoshop.png'
 import libreoffice from './assets/libreoffice.png'
 import word from './assets/word.png'
+import apple from './assets/apple.png'
 
 
 import dialogSpaceInvador from './assets/dialog/dialog-SpaceInvadors.json';
 import dialogPlateformer from './assets/dialog/dialog-plateformer.json';
 import dialogTrou from './assets/dialog/dialog-trou.json';
+import dialogSnake from './assets/dialog/dialog-snake.json';
 
 interface DialogItem {
   personnage: string;
@@ -37,12 +39,14 @@ const characterImages: { [key: string]: string } = {
     "Photoshop": photoshop,
     "LibreOffice": libreoffice,
     "Word": word,
+    "Apple": apple
 };
 
 const dialog: { [key: string]: any } = {
         1: dialogSpaceInvador,
-    2: dialogPlateformer,
-    3: dialogTrou,
+    2: dialogTrou,
+    3: dialogPlateformer,
+    4: dialogSnake 
 }
 
 const Dialog = () => {
