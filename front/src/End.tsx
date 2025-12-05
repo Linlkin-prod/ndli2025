@@ -30,7 +30,7 @@ function App() {
     };
 
     fetchScoreboard();
-    localStorage.setItem("gameChoice", "1");
+    localStorage.setItem("gameChoice", "0");
   }, []);
 
   const backToStart = () => {
