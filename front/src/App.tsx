@@ -11,7 +11,7 @@ function App() {
     window.location.href = "./login";
   }
 
-  localStorage.setItem("gameChoice", "1");
+  localStorage.setItem("gameChoice", "0");
 
   return (
     <div className="content">

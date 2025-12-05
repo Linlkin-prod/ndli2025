@@ -31,7 +31,7 @@ function App() {
   
   var gameChoice = localStorage.getItem("gameChoice");
   if (gameChoice == null){
-    gameChoice = "1"
+    gameChoice = "0"
   }
   var iFrameUrl = "/games/"+games[parseInt(gameChoice)]+"/";
 

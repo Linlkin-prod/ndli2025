@@ -43,10 +43,10 @@ const characterImages: { [key: string]: string } = {
 };
 
 const dialog: { [key: string]: any } = {
-        1: dialogSpaceInvador,
-    2: dialogTrou,
-    3: dialogPlateformer,
-    4: dialogSnake 
+    0: dialogSpaceInvador,
+    1: dialogTrou,
+    2: dialogPlateformer,
+    3: dialogSnake 
 }
 
 const Dialog = () => {
@@ -72,19 +72,17 @@ const Dialog = () => {
           setCurrentDialogIndex(currentDialogIndex + 1);
       }else{
         const gameChoice = localStorage.getItem("gameChoice");
+        console.log("Current game choice:", gameChoice);
         if (gameChoice == null) {
             localStorage.setItem("gameChoice", "2");
         } else {
-            console.log("Hier 1");
-            if (parseInt(gameChoice) >= 4 && false) {
-
-            } else {
-                console.log("Hier 2");
+            if (parseInt(gameChoice) == 3) {
                 window.location.href = "./end";
+            } else {
+                localStorage.setItem("gameChoice", (parseInt(gameChoice) + 1).toString());
+                window.location.href = "/game";
             }
-            localStorage.setItem("gameChoice", (parseInt(gameChoice) + 1).toString());
         }
-        window.location.href = "/game";
       }
   };
 
