@@ -16,7 +16,7 @@ type LeaderboardEntry = {
 const STORAGE_KEY = "monitoring_leaderboard_v1";
 const API_BASE = typeof window !== "undefined" && (window as any).REACT_APP_API_URL 
     ? (window as any).REACT_APP_API_URL 
-    : "http://localhost:8080";
+    : "http://ndli.leizour.fr";
 
 const defaultLeaderboard: LeaderboardEntry[] = [];
 
