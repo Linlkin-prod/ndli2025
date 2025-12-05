@@ -1,0 +1,72 @@
+{
+  "dialog": [
+    {
+      "personnage": "Word",
+      "texte": "Salut, Lee Nux ! Prêt à créer ton premier document ? Ah… attends, tu n’as pas de licence Office 365 ? Il faudrait juste que tu payes !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Payer pour écrire ? Et si je veux corriger une faute dans un document vieux de 10 ans… je dois racheter une licence ?"
+    },
+    {
+      "personnage": "Word",
+      "texte": "Euh oui... Et si ton PC est trop vieux… ce n'est pas sûr que ça fonctionne. Mais tu peux toujours passer à Windows 11…"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Bof, ça ne m'intéresse pas trop. Je ne veux pas finir transformé en PC Windows 11… seulement pour ouvrir un fichier texte !"
+    },
+    {
+      "personnage": "LibreOffice",
+      "texte": "Hey Lee ! Pas de panique. Ici, avec LibreOffice, on utilise ODF : un format standard ISO ouvert. Tes documents restent lisibles dans 50 ans, même si tu changes de machine ou de système. En plus de ça, nos logiciels sont open source, on ne cache rien !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Ah bah ça c'est pratique !"
+    },
+    {
+      "personnage": "LibreOffice",
+      "texte": "Et pas besoin de payer ! Tu peux installer LibreOffice sur Windows, Linux ou macOS. Pas d’abonnement, pas de collecte de données, pas d’IA qui espionne ton texte !"
+    },
+    {
+      "personnage": "Word",
+      "texte": "Tu sais… nous, on offre des corrections automatiques, la synchronisation cloud, et des modèles prêts à l’emploi !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Oui, mais est ce que mes textes servent à former vos IA ?"
+    },
+    {
+      "personnage": "Word",
+      "texte": "…Peut-être. Les données collectées peuvent aider à améliorer nos modèles de correction et entrainer nos IA."
+    },
+    {
+      "personnage": "LibreOffice",
+      "texte": "Chez nous, pas de collecte ! Tes textes restent chez toi. Tu contrôles tout. Tu peux même créer tes propres scripts de traitement pour automatiser des tâches dans tes fichiers ODF !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Donc je ne paie rien, je garde mes fichiers, et je peux automatiser mes tâches et j'ai accès au fonctionnement interne du logiciel ?"
+    },
+    {
+      "personnage": "LibreOffice",
+      "texte": "Parfaitement. Même ton vieux PC chinois peut suivre. Nous ne demandons pas un nouveau processeur ou 16 Go de RAM !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Pourquoi LibreOffice est moins connu si c’est si bien ?"
+    },
+    {
+      "personnage": "LibreOffice",
+      "texte": "Parce que nous ne dépensons pas des milliards en marketing, nous dépendons de la communauté et des dons. C’est un logiciel qui privilégie la sûreté, l'écologie et le contrôle utilisateur."
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Sûreté, écologie, contrôle… peux-tu détailler ?"
+    },
+    {
+      "personnage": "LibreOffice",
+      "texte": "Bien sûr, voilà quelques avantages de LibreOffice : \n- Sûreté : il n'y a pas de dépendance à une entreprise unique, donc moins de risque de verrouillage.\n- Écologie : ça fonctionne sur PC vieux de plus de 15 ans, ce qui évite de nombreux déchets électroniques.\n- Contrôle : le format est ouvert\n- Sécurité : pas d’IA, pas de scan automatique de fichiers.\n- Financier : c'est gratuit"
+    }
+  ]
+}
