@@ -47,24 +47,21 @@ pub async fn get_scoreboard(
     }
 }
 
-#[put("/scoreboard")]
+#[put("/scoreboard/{id}")]
 pub async fn update_scoreboard(
     pool: web::Data<SqlitePool>,
     req: HttpRequest,
-    score_data: web::Json<ScoreBoardEntry>
+    score_data: web::Json<ScoreBoardEntry>,
+    path: web::Path<i64>
 ) -> impl Responder {
-    if let Some(claims) = req.extensions().get::<Claims>() {
-        match claims.sub.parse::<i64>() {
-            Ok(id_score) => {
-                match db::update_scoreboard(pool.get_ref(), id_score, score_data.score).await {
-                    Ok(_) => HttpResponse::Ok().body("Score updated successfully"),
-                    Err(e) => {
-                        eprintln!("Failed to update score: {}", e);
-                        HttpResponse::InternalServerError().body("Failed to update score")
-                    }
-                }
+    if let Some(_claims) = req.extensions().get::<Claims>() {
+        let score_id = path.into_inner();
+        match db::update_scoreboard(pool.get_ref(), score_id, score_data.score, score_data.username.clone()).await {
+            Ok(_) => HttpResponse::Ok().body("Score updated successfully"),
+            Err(e) => {
+                eprintln!("Failed to update score: {}", e);
+                HttpResponse::InternalServerError().body("Failed to update score")
             }
-            Err(_) => HttpResponse::Unauthorized().body("Invalid token")
         }
     } else {
         HttpResponse::Unauthorized().body("Unauthorized")
@@ -72,23 +69,20 @@ pub async fn update_scoreboard(
     
 }
 
-#[delete("/scoreboard")]
+#[delete("/scoreboard/{id}")]
 pub async fn delete_scoreboard(
     pool: web::Data<SqlitePool>,
     req: HttpRequest,
+    path: web::Path<i64>,
 ) -> impl Responder {
-    if let Some(claims) = req.extensions().get::<Claims>() {
-        match claims.sub.parse::<i64>() {
-            Ok(id_score) => {
-                match db::delete_score(pool.get_ref(), id_score).await {
-                    Ok(_) => HttpResponse::Ok().body("Score deleted successfully"),
-                    Err(e) => {
-                        eprintln!("Failed to delete score: {}", e);
-                        HttpResponse::InternalServerError().body("Failed to delete score")
-                    }
-                }
+    if let Some(_claims) = req.extensions().get::<Claims>() {
+        let score_id = path.into_inner();
+        match db::delete_score(pool.get_ref(), score_id).await {
+            Ok(_) => HttpResponse::Ok().body("Score deleted successfully"),
+            Err(e) => {
+                eprintln!("Failed to delete score: {}", e);
+                HttpResponse::InternalServerError().body("Failed to delete score")
             }
-            Err(_) => HttpResponse::Unauthorized().body("Invalid token")
         }
     } else {
         HttpResponse::Unauthorized().body("Unauthorized")
