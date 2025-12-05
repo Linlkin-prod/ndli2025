@@ -26,6 +26,10 @@ RUN apk add --no-cache sqlite-libs libgcc
 WORKDIR /app
 COPY --from=front /app/dist /app/public
 COPY --from=builder /app/target/release/back /app/back
+COPY Snake /app/Snake
+COPY SpaceInvador /app/SpaceInvador
+COPY Dessin /app/Dessin
+COPY Trou /app/Trou
 RUN mkdir -p /app/db && chmod -R 777 /app/db
 ENV DATABASE_URL=sqlite:/app/db/database.db
 RUN touch /app/db/database.db
