@@ -7,8 +7,17 @@ import safari from './assets/Safari.png'
 import opera from './assets/Opera.png'
 import edge from './assets/Edge.png'
 import chrome from './assets/Chrome.png'
+import Arch from './assets/Arch.png'
+import krita from './assets/krita.png'
+import gimp from './assets/gimp.png'
+import photoshop from './assets/photoshop.png'
+import libreoffice from './assets/libreoffice.png'
+import word from './assets/word.png'
+
 
 import dialogSpaceInvador from './assets/dialog/dialog-SpaceInvadors.json';
+import dialogPlateformer from './assets/dialog/dialog-plateformer.json';
+import dialogTrou from './assets/dialog/dialog-trou.json';
 
 interface DialogItem {
   personnage: string;
@@ -16,18 +25,29 @@ interface DialogItem {
 }
 
 const characterImages: { [key: string]: string } = {
-  "Lee Nux": leenux,
-  "Arch": gnu,
-  "Windows": windows,
-  "Safari": safari,
-  "Opera": opera,
-  "Edge": edge,
-  "Chrome": chrome,
+    "Lee Nux": leenux,
+    "Arch": Arch,
+    "Windows": windows,
+    "Safari": safari,
+    "Opera": opera,
+    "Edge": edge,
+    "Chrome": chrome,
+    "Krita": krita,
+    "GIMP": gimp,
+    "Photoshop": photoshop,
+    "LibreOffice": libreoffice,
+    "Word": word,
 };
+
+const dialog: { [key: string]: any } = {
+        1: dialogSpaceInvador,
+    2: dialogPlateformer,
+    3: dialogTrou,
+}
 
 const Dialog = () => {
   const [currentDialogIndex, setCurrentDialogIndex] = useState(0);
-  const dialogs: DialogItem[] = dialogSpaceInvador.dialog;
+  const dialogs: DialogItem[] = dialog[localStorage.getItem("gameChoice") || "1"].dialog;
   const currentLine = dialogs[currentDialogIndex];
 
   // Determine who is on the right
@@ -46,6 +66,8 @@ const Dialog = () => {
   const handleNext = () => {
       if (currentDialogIndex < dialogs.length - 1) {
           setCurrentDialogIndex(currentDialogIndex + 1);
+      }else{
+        window.location.href = "/game";
       }
   };
 
