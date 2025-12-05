@@ -1,0 +1,73 @@
+
+{
+  "dialog":[
+    {
+      "personnage": "Lee Nux",
+      "texte": "Au secours Arch ! On veut me faire migrer vers Windows 11… Ils disent que je suis trop vieux pour la sécurité. Mais je sais que c’est pour m’espionner !!!"
+    },
+    {
+      "personnage": "Arch",
+      "texte": "Trop vieux ? Avec moi tu peux encore compiler un noyau à la main, grand-père. Avec Windows, tu ne serais qu’un numéro de série qui nourrit Copilot, le LLM de Microsoft."
+    },
+    {
+      "personnage": "Chrome",
+      "texte": "On ne veut pas te contrôler Lee Nux, on veut juste améliorer ton expérience ! On récupère les actions que tu fais, ton historique, tes habitudes d'achats, ... pour ensuite optimiser l'expérience, c'est génial !"
+    },
+    {
+      "personnage": "Edge",
+      "texte": "Et on te rendra plus intelligent grâce à nos prédictions ! Même ta souris parle pour toi ! On récupère par exemple tes \"intent signals\" (temps d’hésitation, mouvements de souris, rythme de scroll), pour entrainer nos IA publicitaires et bien sûr optimiser l'expérience de nos utilisateurs !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Ma souris parle vraiment ? Je ne lui ai rien demandé !"
+    },
+    {
+      "personnage": "Arch",
+      "texte": "Chez moi elle est muette. Elle sert à cliquer, pas à te profiler."
+    },
+    {
+      "personnage": "Opera",
+      "texte": "Salut, moi je te protège avec un VPN gratuit ! C’est super privé … mais je garde les clés. Il se pourrait, par contre que j'appartienne à un consortium basé en Chine, et que mon VPN ne soit peut-être pas un vrai VPN, juste un proxy contrôlé."
+    },
+    {
+      "personnage": "Arch",
+      "texte": "Un VPN gratuit payé par la pub ! Ah oui, d'accord ! C’est comme une serrure offerte par le cambrioleur ..."
+    },
+    {
+      "personnage": "Safari",
+      "texte": "Moi, je ne partage pas tes données avec n’importe qui ! Je les garde dans mon écosystème. Rien ne sort d’Apple. Tu es à moi, éh éh ... Je réduis la limite la collecte pour les autres, mais bon je garde tout pour Apple, ça me permet de garder le contrôle de la relation commerciale, c'est génial !"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Donc tu protèges mes données… pour te les garder ?"
+    },
+    {
+      "personnage": "Arch",
+      "texte": "Exact. Liberté protégée = liberté confisquée."
+    },
+    {
+      "personnage": "Windows",
+      "texte": "Lee Nux, tu es obsolète. Je te propose de la sécurité, un cloud, des outils IA, des drivers optimisés… Mais en échange, tu me donnes :\n- Ton matériel\n- Tes données\n- Ta liberté\n- et tu paies"
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Je dois payer pour qu’il utilise mes données ?"
+    },
+    {
+      "personnage": "Windows",
+      "texte": "Tu payes pour l’accès. Tes données sont un cadeau que tu fais à l’avenir de l’IA. Tes habitudes sont un capital d’entraînement. Il est peut-être vrai que je fais des restrictions CPU artificielles pour pousser à l'achat de nouveau PC, même si le matériel fonctionne très bien sous Linux ... mais c'est la société qui veut ça."
+    },
+    {
+      "personnage": "Arch",
+      "texte": "Chez moi, tu choisis, tu payes rien, tu contrôles ton code, tu réutilises ton matériel, tu refuses l’entraînement forcé des IA. C'est génial !"
+    },
+    {
+      "personnage": "Arch",
+      "texte": "  - Pas d’obsolescence programmée,\n  - Pas de licences imposées,\n  - Code auditable. Pas de télémétrie cachée,\n  - Pas de blocage matériel,\n  - L’utilisateur décide. Pas l’entreprise."
+    },
+    {
+      "personnage": "Lee Nux",
+      "texte": "Mais c'est pas mal ça ! Je n’ai pas besoin d’être racheté. Merci de m'avoir protégé de la concurrence déloyale."
+    }
+  ]
+}
