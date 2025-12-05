@@ -24,18 +24,18 @@ async fn main() -> std::io::Result<()> {
             .service(login)
             .service(register)
             .service(public)
-            .service(is_admin)
-            .service(update_progress)
-            .service(submit_score)
             .service(get_scoreboard)
-            .service(update_scoreboard)
-            .service(delete_scoreboard)
             // Protected routes with Auth middleware
             .service(
                 web::scope("/api")
                     .wrap(Auth::new(secret.clone()))
                     .service(protected)
                     .service(get_users)
+                    .service(is_admin)
+                    .service(update_progress)
+                    .service(submit_score)
+                    .service(update_scoreboard)
+                    .service(delete_scoreboard)
             )
             // Static files
             .service(Files::new("/", "./public").index_file("index.html"))

@@ -10,7 +10,7 @@ pub struct ScoreBoardEntry {
     pub score: i32,
 }
 
-#[post("/api/submitScore")]
+#[post("/submitScore")]
 pub async fn submit_score(
     pool: web::Data<SqlitePool>,
     req: HttpRequest,
@@ -18,8 +18,8 @@ pub async fn submit_score(
 ) -> impl Responder {
     if let Some(claims) = req.extensions().get::<Claims>() {
         match claims.sub.parse::<i64>() {
-            Ok(user_id) => {
-                match db::submit_score(pool.get_ref(), user_id, score_data.score).await {
+            Ok(_username) => {
+                match db::submit_score(pool.get_ref(), score_data.username.clone(), score_data.score).await {
                     Ok(_) => HttpResponse::Ok().body("Score submitted successfully"),
                     Err(e) => {
                         eprintln!("Failed to submit score: {}", e);
@@ -47,7 +47,7 @@ pub async fn get_scoreboard(
     }
 }
 
-#[put("/api/scoreboard")]
+#[put("/scoreboard")]
 pub async fn update_scoreboard(
     pool: web::Data<SqlitePool>,
     req: HttpRequest,
@@ -72,7 +72,7 @@ pub async fn update_scoreboard(
     
 }
 
-#[delete("/api/scoreboard")]
+#[delete("/scoreboard")]
 pub async fn delete_scoreboard(
     pool: web::Data<SqlitePool>,
     req: HttpRequest,
