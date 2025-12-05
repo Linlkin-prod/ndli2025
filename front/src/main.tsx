@@ -4,13 +4,15 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import './index.css'
 import App from './App.tsx'
 import Monitoring from './Monitoring.tsx'
+import Dialog from './Dialog.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
+        <Route path="/prout" element={<App />} />
         <Route path="/monitoring" element={<Monitoring />} />
+        <Route path="/" element={<Dialog />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
