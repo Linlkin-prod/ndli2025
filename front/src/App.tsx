@@ -7,6 +7,8 @@ function App() {
       window.location.href = "./game";
   };
 
+  localStorage.setItem("gameChoice", "1");
+
   return (
     <div className="content">
       <img src={leenux} alt="Lee Nux"></img>

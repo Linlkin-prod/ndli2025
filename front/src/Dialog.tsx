@@ -67,6 +67,12 @@ const Dialog = () => {
       if (currentDialogIndex < dialogs.length - 1) {
           setCurrentDialogIndex(currentDialogIndex + 1);
       }else{
+        const gameChoice = localStorage.getItem("gameChoice");
+        if (gameChoice == null) {
+            localStorage.setItem("gameChoice", "2");
+        } else {
+            localStorage.setItem("gameChoice", (parseInt(gameChoice) + 1).toString());
+        }
         window.location.href = "/game";
       }
   };
