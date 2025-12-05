@@ -1,5 +1,5 @@
-use actix_web::{web, App, HttpServer};
-use actix_files::Files;
+use actix_web::{web, App, HttpServer, HttpResponse};
+use actix_files::{Files, NamedFile};
 
 mod middleware;
 mod routes;
@@ -8,6 +8,11 @@ mod db;
 use middleware::auth::Auth;
 use routes::authRoutes::{login, register, public, protected, get_users, is_admin, update_progress};
 use routes::gameRoutes::{submit_score, get_scoreboard, update_scoreboard, delete_scoreboard};
+
+// Fallback handler for SPA routing
+async fn spa_index() -> actix_web::Result<NamedFile> {
+    Ok(NamedFile::open("./public/index.html")?)
+}
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
@@ -37,11 +42,11 @@ async fn main() -> std::io::Result<()> {
                     .service(update_scoreboard)
                     .service(delete_scoreboard)
             )
-            // Static files
+            // Static files - serve from /assets, /vite.svg, etc.
+            .service(Files::new("/assets", "./public/assets"))
             .service(Files::new("/", "./public").index_file("index.html"))
-            .default_service(
-                Files::new("/", "./public").index_file("index.html")
-            )
+            // SPA fallback - serve index.html for all other routes
+            .default_service(web::get().to(spa_index))
     })
     .bind(("0.0.0.0", 8080))?
     .run()
