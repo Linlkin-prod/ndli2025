@@ -154,19 +154,17 @@ button:active {
     0 2px 0 2px #000000;
 }
 
-.btn-danger {
-  background: #ff3366;
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
 }
 
-.firsIFrame {
-  margin-top: 18px;
-  padding: 10px;
-  background: radial-gradient(circle at 20% 0, #0b1118 0, #05070c 70%);
-  border-radius: 10px;
-  border: 2px solid #262d3b;
-  box-shadow:
-    inset 0 0 14px rgba(0, 0, 0, 0.9),
-    0 0 14px rgba(0, 0, 0, 0.65);
+.content img {
+  max-width: 250px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .game-iframe {
@@ -179,27 +177,11 @@ button:active {
     0 0 0 2px #000000,
     inset 0 0 20px rgba(0, 255, 165, 0.05);
   filter: saturate(0.9) contrast(1.05);
+  margin-top: 18px;
 }
 
 .game-iframe:hover {
   animation: crt-wobble 800ms ease-in-out;
-}
-
-.changeGame {
-  margin-top: 8px;
-}
-
-.content {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-}
-
-.content img {
-  max-width: 250px;
-  height: auto;
-  flex-shrink: 0;
 }
 
 @keyframes crt-wobble {
@@ -230,73 +212,9 @@ button:active {
     letter-spacing: 0.12em;
   }
 
-  .read-the-docs {
-    font-size: 12px;
-  }
-
   .game-iframe {
     height: 60vh;
   }
-}
-
-.games-container {
-  height: 600px;
-  width: 100%;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-}
-
-.game-slide {
-  height: 600px;
-  width: 100%;
-  scroll-snap-align: start;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.game-iframe {
-  width: 100%;
-  height: 100%;
-  border: 2px solid #646cff;
-  border-radius: 8px;
-}
-
-.game-indicator {
-  text-align: center;
-  margin: 1rem 0;
-  font-size: 0.9rem;
-  color: #888;
-}
-
-.games-container::-webkit-scrollbar {
-  width: 8px;
-}
-
-.games-container::-webkit-scrollbar-thumb {
-  background: #646cff;
-  border-radius: 4px;
-}
-
-.games-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-.locked-level {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  font-size: 2rem;
-  color: #888;
-  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
-}
-
-.locked-level p {
-  font-size: 1rem;
-  margin-top: 1rem;
 }
 
 @font-face {
@@ -319,5 +237,3 @@ button:active {
   font-weight: 400;
   font-style: bold;
 }
-
-
