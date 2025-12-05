@@ -10,9 +10,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/prout" element={<App />} />
+        <Route path="/" element={<App />} />
         <Route path="/monitoring" element={<Monitoring />} />
-        <Route path="/" element={<Dialog />} />
+        <Route path="/dialog" element={<Dialog />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
