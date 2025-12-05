@@ -283,6 +283,21 @@ button:active {
   background: #f1f1f1;
 }
 
+.locked-level {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 2rem;
+  color: #888;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+}
+
+.locked-level p {
+  font-size: 1rem;
+  margin-top: 1rem;
+}
 
 @font-face {
   font-family: 'Crosscode';
