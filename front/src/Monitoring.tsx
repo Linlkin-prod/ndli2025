@@ -14,9 +14,7 @@ type LeaderboardEntry = {
 };
 
 const STORAGE_KEY = "monitoring_leaderboard_v1";
-const API_BASE = typeof window !== "undefined" && (window as any).REACT_APP_API_URL 
-    ? (window as any).REACT_APP_API_URL 
-    : "http://localhost:8080";
+const API_BASE = "";
 
 const defaultLeaderboard: LeaderboardEntry[] = [];
 
