@@ -17,8 +17,7 @@ function App() {
   useEffect(() => {
     const fetchScoreboard = async () => {
       try {
-        const url = process.env.REACT_APP_API_URL || "http://localhost:8080";
-        const response = await axios.get(`${url}/api/scoreboard`);
+        const response = await axios.get(`/api/scoreboard`);
         setScoreboard(response.data);
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : 'Une erreur est survenue';
